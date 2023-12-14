@@ -1,5 +1,3 @@
-# Poradnik od Scrum Mastera
-
 ## Workflow
 
 Tutaj mini instrukcja jak posługiwać się systemem kontroli wesji i issue trackerem (git i GitHub).
