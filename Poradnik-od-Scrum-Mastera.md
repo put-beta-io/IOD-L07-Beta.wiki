@@ -85,3 +85,10 @@ public class TextTransformerBuilder {
 
 ```
 
+### Testowanie transformera
+
+`TODO`
+
+### Dokumentacja
+
+`TODO`
