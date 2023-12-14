@@ -14,3 +14,34 @@ Po utworzeniu brancha można zacząć pracę nad zmianami -> po utworzeniu zmian
 
 Po ukończeniu pracy nad wybranymi issuesami należy otworzyć Merge request z brancha z pracą do main'a oraz przypisać inną osobę do review (zarówno na issues'ach jak i na merge requescie). Osoba przypisana do review odpowiedzialna będzie za zweryfikowanie zmian oraz wykonanie merge'a brancha. Reviewer po zmergowaniu zmian zamyka issue'sa. 
 
+## Dodawanie nowych rzeczy w kodzie
+
+Ogólnie to sprawa wygląda tak, że nasz Project Manager wymaga żebyśmy użyli czegoś takiego jak Decorator Pattern. Oznacza to mniej więcej tyle, że powinniśmy się trzymać schematu -> jedno polecenie transformujące np. upper -> jedna klasa np. UppercaseDecorator. Tutaj daję przykład jak taką zrobić:
+
+```
+package pl.put.poznan.transformer.logic;
+
+// klasa powinna rozszerzać podstawowy transformer, który zwarca dokładnie to samo, czym jest nakarmiony
+public class UppercaseDecorator extends BasicTextTransformer {
+    // tu zmienna z wcześniej wykorzystywanym transformerem
+    private final TextTransformer transformer;
+
+    // konstruktor który przypisuje podany transformer to zmiennej wyżej
+    public UppercaseDecorator(TextTransformer wrappedTransformer) {
+        transformer = wrappedTransformer;
+    }
+
+    // nadpisanie metody transform która zawsze przyjmuje String'a z textem i zwraca też Stringa
+    // w zwracajnej zmiennej powinna zostać najpierw wywołana zmiana z dekorowanego transformersa (pole transformer), a następnie dokonana 
+    // zostaje transformacja charakterystyczna dla tego transformersa (tutaj zmianna na uppercase).
+    @Override
+    public String transform(String text) {
+        return transformer.transform(text).toUpperCase();
+    }
+}
+```
+
+Każda klasa dekorująca powinna być w osobnym pliku z nazwą odpowiadającą nazwie klasy.
+
+
+
