@@ -41,5 +41,47 @@ public class UppercaseDecorator extends BasicTextTransformer {
 
 Każda klasa dekorująca powinna być w osobnym pliku z nazwą odpowiadającą nazwie klasy.
 
+### Dołączanie swojego transformatora do kompletu
 
+Za łączenie transformerów odpowiada klasa TextTransformerBuilder. Aby dodać swój transformer należy jedynie zmodyfikować switcha, by obsługiwał nowe polecenie.
+
+```
+package pl.put.poznan.transformer.logic;
+
+import java.util.List;
+
+public class TextTransformerBuilder {
+    private final List<String> transformations;
+
+    public TextTransformerBuilder() {
+        this.transformations = List.of();
+    }
+
+    public TextTransformerBuilder(List<String> transformations) {
+        this.transformations = transformations;
+    }
+
+    public void addTransformation(String transformationCommand) {
+        transformations.add(transformationCommand);
+    }
+
+    public TextTransformer getTransformer() {
+        TextTransformer textTransformer = new TransformerDecorator(new BasicTextTransformer());
+        for (var transform : transformations) {
+            switch (transform) {
+                case "upper":
+                    textTransformer = new UppercaseDecorator(textTransformer);
+                    break;
+                case "lower":
+                    textTransformer = new LowercaseDecorator(textTransformer);
+                    break;
+                case "capitalize":
+                    textTransformer = new CapitalizeDecorator(textTransformer);
+                    break;
+            }
+        }
+        return textTransformer;
+    }
+
+```
 
