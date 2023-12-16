@@ -87,7 +87,7 @@ public class TextTransformerBuilder {
 
 ### Testowanie transformera
 
-Testy tranformera powinny odbejmować przypadek bazowy (podanie pustego stringa), kilka prostych przypadków i jeden bardziej złożony. Może to wyglądać na przykład tak:
+Testy tranformera powinny obejmować przypadek bazowy (podanie pustego stringa), kilka prostych przypadków i jeden bardziej złożony. Może to wyglądać na przykład tak:
 ``` java
 package pl.put.poznan.transformer.logic;
 
