@@ -87,8 +87,139 @@ public class TextTransformerBuilder {
 
 ### Testowanie transformera
 
-`TODO`
+Testy tranformera powinny odbejmować przypadek bazowy (podanie pustego stringa), kilka prostych przypadków i jeden bardziej złożony. Może to wyglądać na przykład tak:
+```
+package pl.put.poznan.transformer.logic;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class CapitalizeDecoratorTest {
+    private TextTransformer transformer;
+
+    @BeforeEach
+    void setUp() {
+        TextTransformerBuilder builder = new TextTransformerBuilder();
+        builder.addTransformation("capitalize");
+        transformer = builder.getTransformer();
+    }
+
+    @Test
+    void testDecorateCapitalizeAllLower() {
+        String got = transformer.transform("cheetah");
+
+        assertEquals("Cheetah", got);
+    }
+
+    @Test
+    void testDecorateCapitalizeWithSpaces() {
+        String got = transformer.transform("a b c d e f g");
+
+        assertEquals("A B C D E F G", got);
+    }
+
+    @Test
+    void testDecorateCapitalizeEmptyString() {
+        String got = transformer.transform("");
+
+        assertEquals("", got);
+    }
+
+    @Test
+    void testDecorateCapitalizeSingleWord() {
+        String got = transformer.transform("apple");
+
+        assertEquals("Apple", got);
+    }
+
+    @Test
+    void testDecorateCapitalizeSingleLetter() {
+        String got = transformer.transform("a");
+
+        assertEquals("A", got);
+    }
+
+    @Test
+    void testDecorateCapitalizeComplexSentence() {
+        String sentence = "this is a complex sentence with multiple words and punctuation!";
+        String expected = "This Is A Complex Sentence With Multiple Words And Punctuation!";
+
+        String got = transformer.transform(sentence);
+
+        assertEquals(expected, got);
+    }
+}
+```
 
 ### Dokumentacja
 
-`TODO`
+Każda klasa powinna zostać sowicie okraszona dokumentacją typu javadoc. Jest to wymaganie od naszego PM'a, nie da się tego uniknąć.
+Tutaj przykład dokumentacji klasy
+```
+package pl.put.poznan.transformer.logic;
+
+import java.util.ArrayList;
+
+/**
+ * TextTransformerBuilder is a class that builds a TextTransformer object.
+ * It is used to create a TextTransformer object with a specific set of decorators.
+ * It allows adding transformations to build TextTransformer object.
+ * Once all transformations are added, getTransformer() method returns a TextTransformer object.
+ * Class can be also constructed with a list of transformations to be added.
+ */
+public class TextTransformerBuilder {
+    /**
+     * List of transformations to be added to the TextTransformer object.
+     */
+    private final ArrayList<String> transformations;
+
+    /**
+     * Default constructor.
+     * Initializes transformations list.
+     */
+    public TextTransformerBuilder() {
+        this.transformations = new ArrayList<>();
+    }
+
+    /**
+     * Constructor with a list of transformations to be added.
+     * @param transformations List of transformations to be added.
+     */
+    public TextTransformerBuilder(ArrayList<String> transformations) {
+        this.transformations = transformations;
+    }
+
+    /**
+     * Adds a transformation to the list of transformations to be added.
+     * @param transformationCommand Transformation to be added.
+     */
+    public void addTransformation(String transformationCommand) {
+        transformations.add(transformationCommand);
+    }
+
+    /**
+     * Returns a TextTransformer object with all transformations added.
+     * All possible transformations should be added to switch-case statement.
+     * @return TextTransformer object with all transformations added.
+     */
+    public TextTransformer getTransformer() {
+        TextTransformer textTransformer = new TransformerDecorator(new BasicTextTransformer());
+        for (var transform : transformations) {
+            switch (transform) {
+                case "upper":
+                    textTransformer = new UppercaseDecorator(textTransformer);
+                    break;
+                case "lower":
+                    textTransformer = new LowercaseDecorator(textTransformer);
+                    break;
+                case "capitalize":
+                    textTransformer = new CapitalizeDecorator(textTransformer);
+                    break;
+            }
+        }
+        return textTransformer;
+    }
+}
+```
