@@ -4,7 +4,7 @@ Tutaj mini instrukcja jak posługiwać się systemem kontroli wesji i issue trac
 
 ### Oznaczenie siebie jako osoby odpowiedzialnej za zmiany
 
-Część projektu, którą chce się robić należy zaassignować na siebie. Po zrobieniu tego należy utworzyć brancha w systemie git, który będzie odzwierciedlał nazwą dodawaną funkcjonalność np. dla milestone "Rozwijanie skrótów" utworzenie brancha powinno wyglądać w ten sposób `git checkout -b expanding-shortcuts`. Issuesy najlepiej przypisywać na siebie według Milestone'ów i tworzyć jeden branch na pracę z issuesów. 
+Część projektu, którą chce się robić należy zaassignować na siebie. Po zrobieniu tego należy utworzyć brancha w systemie git, który będzie odzwierciedlał nazwą dodawaną funkcjonalność np. dla milestone "Rozwijanie skrótów" utworzenie brancha powinno wyglądać w ten sposób `git checkout -b expanding-shortcuts`. Issuesy najlepiej przypisywać na siebie według Milestone'ów i tworzyć jeden branch na pracę z issuesów. Nie powinno się niczego commitować na main'a - ten branch służy jako punkt wyjścia dla wszystkich innych i zmiany powinny się na nim pojawiać jedynie po merge requestach (na githubie chyba to się nazywa pull request).
 
 ### Przekazanie zmian do weryfikacji
 
