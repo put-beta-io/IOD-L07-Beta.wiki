@@ -1,6 +1,6 @@
 ## Workflow
 
-Tutaj mini instrukcja jak posługiwać się systemem kontroli wesji i issue trackerem (git i GitHub).
+Tutaj mini instrukcja jak posługiwać się systemem kontroli wesji i issue trackerem (git i GitHub) oraz jak dodawać kod do projektu.
 
 ### Oznaczenie siebie jako osoby odpowiedzialnej za zmiany
 
