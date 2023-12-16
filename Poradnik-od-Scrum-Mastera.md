@@ -16,7 +16,7 @@ Po ukończeniu pracy nad wybranymi issuesami należy otworzyć Merge request z b
 
 Ogólnie to sprawa wygląda tak, że nasz Project Manager wymaga żebyśmy użyli czegoś takiego jak Decorator Pattern. Oznacza to mniej więcej tyle, że powinniśmy się trzymać schematu -> jedno polecenie transformujące np. upper -> jedna klasa np. UppercaseDecorator. Tutaj daję przykład jak taką zrobić:
 
-```
+``` java
 package pl.put.poznan.transformer.logic;
 
 // klasa powinna rozszerzać podstawowy transformer, który zwarca dokładnie to samo, czym jest nakarmiony
@@ -45,7 +45,7 @@ Każda klasa dekorująca powinna być w osobnym pliku z nazwą odpowiadającą n
 
 Za łączenie transformerów odpowiada klasa TextTransformerBuilder. Aby dodać swój transformer należy jedynie zmodyfikować switcha, by obsługiwał nowe polecenie.
 
-```
+``` java
 package pl.put.poznan.transformer.logic;
 
 import java.util.List;
@@ -88,7 +88,7 @@ public class TextTransformerBuilder {
 ### Testowanie transformera
 
 Testy tranformera powinny odbejmować przypadek bazowy (podanie pustego stringa), kilka prostych przypadków i jeden bardziej złożony. Może to wyglądać na przykład tak:
-```
+``` java
 package pl.put.poznan.transformer.logic;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -157,7 +157,7 @@ class CapitalizeDecoratorTest {
 
 Każda klasa powinna zostać sowicie okraszona dokumentacją typu javadoc. Jest to wymaganie od naszego PM'a, nie da się tego uniknąć.
 Tutaj przykład dokumentacji klasy
-```
+``` java
 package pl.put.poznan.transformer.logic;
 
 import java.util.ArrayList;
