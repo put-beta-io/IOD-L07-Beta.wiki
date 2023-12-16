@@ -48,16 +48,16 @@ Za łączenie transformerów odpowiada klasa TextTransformerBuilder. Aby dodać 
 ``` java
 package pl.put.poznan.transformer.logic;
 
-import java.util.List;
+import java.util.ArrayList
 
 public class TextTransformerBuilder {
-    private final List<String> transformations;
+    private final ArrayList<String> transformations;
 
     public TextTransformerBuilder() {
-        this.transformations = List.of();
+        this.transformations = new ArrayList<>();
     }
 
-    public TextTransformerBuilder(List<String> transformations) {
+    public TextTransformerBuilder(ArrayList<String> transformations) {
         this.transformations = transformations;
     }
 
